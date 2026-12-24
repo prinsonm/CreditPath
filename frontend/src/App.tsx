@@ -1,22 +1,19 @@
 import { Route, Routes } from 'react-router'
 import { Layout } from './components/Layout'
-import { NAV_ITEMS } from './routes/nav'
-import { ComingSoonPage } from './routes/ComingSoonPage'
+import { ActionPlanPage } from './routes/ActionPlanPage'
 import { DashboardPage } from './routes/DashboardPage'
+import { LoanSavingsPage } from './routes/LoanSavingsPage'
 import { NotFoundPage } from './routes/NotFoundPage'
+import { SimulatorPage } from './routes/SimulatorPage'
 
 export function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<DashboardPage />} />
-        {NAV_ITEMS.filter((item) => item.path !== '/').map((item) => (
-          <Route
-            key={item.path}
-            path={item.path}
-            element={<ComingSoonPage title={item.label} milestone={item.milestone} />}
-          />
-        ))}
+        <Route path="action-plan" element={<ActionPlanPage />} />
+        <Route path="simulator" element={<SimulatorPage />} />
+        <Route path="loan-savings" element={<LoanSavingsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
