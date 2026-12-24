@@ -2,7 +2,7 @@
 
 A web app that helps Indian users understand and improve their credit score, and shows what a better score saves them on loans.
 
-**Status:** M0 done (scaffold, Compose, CI). Update this line and the roadmap checkboxes as milestones land.
+**Status:** thin end-to-end version submitted. Built: M0, M1 (engine and personas read from `backend/app/data/personas.json`, no DB yet), M3, M4, M5, and a rule-based M7 coach. Routes are `/api/v1/personas/{id}/...` rather than `/users/{id}/...` until persistence lands. Not built: DB tables and migrations, M6 reminders publishing, the LLM coach. Update this line and the roadmap checkboxes as milestones land.
 
 **Deadline:** 24 December 2026, 11:30 IST. Priority order: M0–M5 and M7 are must-haves, then M6, and M9 only if time is left.
 
