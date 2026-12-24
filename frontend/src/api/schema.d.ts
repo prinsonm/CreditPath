@@ -24,16 +24,233 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/personas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Personas */
+        get: operations["get_personas_api_v1_personas_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/personas/{persona_id}/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Profile */
+        get: operations["get_profile_api_v1_personas__persona_id__profile_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/personas/{persona_id}/score": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Score */
+        get: operations["get_score_api_v1_personas__persona_id__score_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/personas/{persona_id}/action-plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Action Plan */
+        get: operations["get_action_plan_api_v1_personas__persona_id__action_plan_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/personas/{persona_id}/simulations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Post Simulation */
+        post: operations["post_simulation_api_v1_personas__persona_id__simulations_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/personas/{persona_id}/loan-savings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Loan Savings
+         * @description Compare a new loan at today's estimated score vs the action plan's projected score.
+         */
+        post: operations["post_loan_savings_api_v1_personas__persona_id__loan_savings_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * AccountKind
+         * @enum {string}
+         */
+        AccountKind: "credit_card" | "secured_card" | "personal_loan" | "home_loan" | "auto_loan" | "gold_loan";
+        /** AccountOut */
+        AccountOut: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            kind: components["schemas"]["AccountKind"];
+            /** Lender */
+            lender: string;
+            /** Limit Paise */
+            limit_paise: number;
+            /** Balance Paise */
+            balance_paise: number;
+            /** Utilisation */
+            utilisation: number | null;
+            /** Age Months */
+            age_months: number;
+        };
+        /** Action */
+        Action: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /** Why */
+            why: string;
+            /** Steps */
+            steps: string[];
+            /** Timeframe */
+            timeframe: string;
+            /** Effort */
+            effort: string;
+            /** Points */
+            points: number;
+            /** Points Low */
+            points_low: number;
+            /** Points High */
+            points_high: number;
+            /** Amount Paise */
+            amount_paise: number | null;
+            /** Months Ahead */
+            months_ahead: number;
+            /**
+             * In Projection
+             * @default true
+             */
+            in_projection: boolean;
+        };
+        /** ActionPlan */
+        ActionPlan: {
+            current: components["schemas"]["ScoreResult"];
+            projected: components["schemas"]["ScoreResult"];
+            /** Projected Months */
+            projected_months: number;
+            /** Actions */
+            actions: components["schemas"]["Action"][];
+        };
         /** DependencyStatus */
         DependencyStatus: {
             /** Ok */
             ok: boolean;
             /** Detail */
             detail: string;
+        };
+        /** ErrorBody */
+        ErrorBody: {
+            /** Code */
+            code: string;
+            /** Message */
+            message: string;
+        };
+        /** ErrorResponse */
+        ErrorResponse: {
+            error: components["schemas"]["ErrorBody"];
+        };
+        /** FactorDelta */
+        FactorDelta: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Before */
+            before: number;
+            /** After */
+            after: number;
+            /** Delta */
+            delta: number;
+        };
+        /** FactorResult */
+        FactorResult: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Weight */
+            weight: number;
+            /** Value */
+            value: number;
+            /** Points */
+            points: number;
+            /** Max Points */
+            max_points: number;
+            /** Rating */
+            rating: string;
+            /** Summary */
+            summary: string;
+            /** Tip */
+            tip: string;
+        };
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
         };
         /** HealthResponse */
         HealthResponse: {
@@ -48,6 +265,161 @@ export interface components {
             dependencies: {
                 [key: string]: components["schemas"]["DependencyStatus"];
             };
+        };
+        /** LoanComparison */
+        LoanComparison: {
+            /** Loan Type */
+            loan_type: string;
+            /** Principal Paise */
+            principal_paise: number;
+            /** Tenure Months */
+            tenure_months: number;
+            current: components["schemas"]["LoanQuote"];
+            projected: components["schemas"]["LoanQuote"];
+            /** Emi Saved Paise */
+            emi_saved_paise: number;
+            /** Interest Saved Paise */
+            interest_saved_paise: number;
+            /**
+             * Rates Are Indicative
+             * @default true
+             */
+            rates_are_indicative: boolean;
+        };
+        /** LoanQuote */
+        LoanQuote: {
+            /** Score */
+            score: number;
+            /** Annual Rate Percent */
+            annual_rate_percent: string;
+            /** Emi Paise */
+            emi_paise: number;
+            /** Total Interest Paise */
+            total_interest_paise: number;
+            /** Total Paid Paise */
+            total_paid_paise: number;
+        };
+        /** LoanSavingsRequest */
+        LoanSavingsRequest: {
+            /**
+             * Loan Type
+             * @enum {string}
+             */
+            loan_type: "personal_loan" | "home_loan" | "auto_loan";
+            /** Principal Paise */
+            principal_paise: number;
+            /** Tenure Months */
+            tenure_months: number;
+        };
+        /** MissPaymentIn */
+        MissPaymentIn: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "miss_payment";
+            /** Account Id */
+            account_id: string;
+            /**
+             * Days Past Due
+             * @default 30
+             */
+            days_past_due: number;
+        };
+        /** NewEnquiryIn */
+        NewEnquiryIn: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "new_enquiry";
+            product: components["schemas"]["AccountKind"];
+        };
+        /** PayDownCardIn */
+        PayDownCardIn: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "pay_down_card";
+            /** Account Id */
+            account_id: string;
+            /** Amount Paise */
+            amount_paise: number;
+        };
+        /** Persona */
+        Persona: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Age */
+            age: number;
+            /** City */
+            city: string;
+            /** Tagline */
+            tagline: string;
+        };
+        /** ProfileOut */
+        ProfileOut: {
+            /** Persona Id */
+            persona_id: string;
+            /** Accounts */
+            accounts: components["schemas"]["AccountOut"][];
+            /** Late Payment Count */
+            late_payment_count: number;
+            /** Enquiry Count 12M */
+            enquiry_count_12m: number;
+        };
+        /** ScoreResult */
+        ScoreResult: {
+            /** Score */
+            score: number;
+            /** Band */
+            band: string;
+            /** Factors */
+            factors: components["schemas"]["FactorResult"][];
+            /** Model Version */
+            model_version: string;
+            /**
+             * Is Estimate
+             * @default true
+             */
+            is_estimate: boolean;
+        };
+        /** SimulationRequest */
+        SimulationRequest: {
+            /** Changes */
+            changes: (components["schemas"]["PayDownCardIn"] | components["schemas"]["NewEnquiryIn"] | components["schemas"]["MissPaymentIn"])[];
+            /**
+             * Months Ahead
+             * @default 0
+             */
+            months_ahead: number;
+        };
+        /** SimulationResult */
+        SimulationResult: {
+            before: components["schemas"]["ScoreResult"];
+            after: components["schemas"]["ScoreResult"];
+            /** Delta */
+            delta: number;
+            /** Factor Deltas */
+            factor_deltas: components["schemas"]["FactorDelta"][];
+            /** Months Ahead */
+            months_ahead: number;
+        };
+        /** ValidationError */
+        ValidationError: {
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
+            /** Input */
+            input?: unknown;
+            /** Context */
+            ctx?: Record<string, never>;
         };
     };
     responses: never;
@@ -74,6 +446,243 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthResponse"];
+                };
+            };
+        };
+    };
+    get_personas_api_v1_personas_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Persona"][];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_profile_api_v1_personas__persona_id__profile_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                persona_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProfileOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_score_api_v1_personas__persona_id__score_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                persona_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScoreResult"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_action_plan_api_v1_personas__persona_id__action_plan_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                persona_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ActionPlan"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    post_simulation_api_v1_personas__persona_id__simulations_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                persona_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SimulationRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SimulationResult"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    post_loan_savings_api_v1_personas__persona_id__loan_savings_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                persona_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoanSavingsRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoanComparison"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };

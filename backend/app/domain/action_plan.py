@@ -24,7 +24,6 @@ class Action:
     points_high: int
     amount_paise: int | None
     months_ahead: int
-    changes: tuple[Change, ...]
     in_projection: bool = True
 
 
@@ -184,7 +183,9 @@ def _candidates(profile: CreditProfile, as_of: date, current: ScoreResult) -> li
 def build_action_plan(profile: CreditProfile, as_of: date) -> ActionPlan:
     current = score(profile, as_of)
     actions: list[Action] = []
+    changes_by_id: dict[str, tuple[Change, ...]] = {}
     for c in _candidates(profile, as_of, current):
+        changes_by_id[c.id] = c.changes
         result = simulate(profile, list(c.changes), as_of, c.months_ahead)
         if result.delta <= 0:
             continue
@@ -201,7 +202,6 @@ def build_action_plan(profile: CreditProfile, as_of: date) -> ActionPlan:
                 points_high=round(result.delta * 1.25),
                 amount_paise=c.amount_paise,
                 months_ahead=c.months_ahead,
-                changes=c.changes,
                 in_projection=c.in_projection,
             )
         )
@@ -211,6 +211,6 @@ def build_action_plan(profile: CreditProfile, as_of: date) -> ActionPlan:
     # Simulate the projected actions together: impacts do not simply add up.
     included = [a for a in actions if a.in_projection]
     horizon = max((a.months_ahead for a in included), default=0)
-    changes = [change for a in included for change in a.changes]
+    changes = [change for a in included for change in changes_by_id[a.id]]
     projected = simulate(profile, changes, as_of, horizon).after if included else current
     return ActionPlan(current, projected, horizon, tuple(actions))
