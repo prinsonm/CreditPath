@@ -9,4 +9,5 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { path: '/action-plan', label: 'Action plan' },
   { path: '/simulator', label: 'What-if simulator' },
   { path: '/loan-savings', label: 'Loan savings' },
+  { path: '/coach', label: 'Credit coach' },
 ]

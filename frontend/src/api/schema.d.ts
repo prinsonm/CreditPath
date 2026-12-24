@@ -109,6 +109,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/personas/{persona_id}/coach": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Coach
+         * @description Rule-based coach grounded in the persona's own score and plan (no LLM yet).
+         */
+        post: operations["post_coach_api_v1_personas__persona_id__coach_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/personas/{persona_id}/loan-savings": {
         parameters: {
             query?: never;
@@ -194,6 +214,21 @@ export interface components {
             projected_months: number;
             /** Actions */
             actions: components["schemas"]["Action"][];
+        };
+        /** CoachReply */
+        CoachReply: {
+            /** Reply */
+            reply: string;
+            /**
+             * Source
+             * @default rule_based
+             */
+            source: string;
+        };
+        /** CoachRequest */
+        CoachRequest: {
+            /** Message */
+            message: string;
         };
         /** DependencyStatus */
         DependencyStatus: {
@@ -639,6 +674,50 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    post_coach_api_v1_personas__persona_id__coach_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                persona_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CoachRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CoachReply"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

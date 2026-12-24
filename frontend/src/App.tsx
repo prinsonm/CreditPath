@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router'
 import { Layout } from './components/Layout'
 import { ActionPlanPage } from './routes/ActionPlanPage'
+import { CoachPage } from './routes/CoachPage'
 import { DashboardPage } from './routes/DashboardPage'
 import { LoanSavingsPage } from './routes/LoanSavingsPage'
 import { NotFoundPage } from './routes/NotFoundPage'
@@ -14,6 +15,7 @@ export function App() {
         <Route path="action-plan" element={<ActionPlanPage />} />
         <Route path="simulator" element={<SimulatorPage />} />
         <Route path="loan-savings" element={<LoanSavingsPage />} />
+        <Route path="coach" element={<CoachPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

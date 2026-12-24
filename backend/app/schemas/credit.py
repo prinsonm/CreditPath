@@ -54,6 +54,10 @@ class ProfileOut(BaseModel):
     enquiry_count_12m: int
 
 
+class CoachRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=500)
+
+
 class ErrorBody(BaseModel):
     code: str
     message: str

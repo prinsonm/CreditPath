@@ -2,8 +2,9 @@ from datetime import timedelta
 
 from fastapi import APIRouter
 
-from app.domain import loans
+from app.domain import coach, loans
 from app.domain.action_plan import ActionPlan, build_action_plan
+from app.domain.coach import CoachReply
 from app.domain.dates import months_between
 from app.domain.loans import LoanComparison
 from app.domain.scoring import ScoreResult, score
@@ -18,6 +19,7 @@ from app.domain.simulator import (
 from app.schemas.credit import (
     AccountOut,
     ChangeIn,
+    CoachRequest,
     ErrorResponse,
     LoanSavingsRequest,
     MissPaymentIn,
@@ -87,6 +89,14 @@ def post_simulation(persona_id: str, request: SimulationRequest) -> SimulationRe
     today = today_ist()
     profile = load_profile(persona_id, today)
     return simulate(profile, [_to_change(c) for c in request.changes], today, request.months_ahead)
+
+
+@router.post("/personas/{persona_id}/coach")
+def post_coach(persona_id: str, request: CoachRequest) -> CoachReply:
+    """Rule-based coach grounded in the persona's own score and plan (no LLM yet)."""
+    today = today_ist()
+    plan = build_action_plan(load_profile(persona_id, today), today)
+    return coach.answer(request.message, plan)
 
 
 @router.post("/personas/{persona_id}/loan-savings", responses={422: {"model": ErrorResponse}})

@@ -93,7 +93,7 @@ test('sidebar shows only built sections', () => {
 
   const nav = screen.getByRole('navigation', { name: 'Main' })
   const links = within(nav).getAllByRole('link').map((l) => l.textContent)
-  expect(links).toEqual(['Dashboard', 'Action plan', 'What-if simulator', 'Loan savings'])
+  expect(links).toEqual(['Dashboard', 'Action plan', 'What-if simulator', 'Loan savings', 'Credit coach'])
 })
 
 test('dashboard shows the estimated score, factors and disclaimer', async () => {
