@@ -2,7 +2,9 @@
 
 A web app that helps Indian users understand and improve their credit score, and shows what a better score saves them on loans.
 
-**Status:** planning. No application code exists yet. Update this line and the roadmap checkboxes as milestones land.
+**Status:** M0 done (scaffold, Compose, CI). Update this line and the roadmap checkboxes as milestones land.
+
+**Deadline:** 24 December 2026, 11:30 IST. Priority order: M0–M5 and M7 are must-haves, then M6, and M9 only if time is left.
 
 ## Brief
 
@@ -201,7 +203,7 @@ Dependencies point one way: `api → services → domain`, with `services` also 
 
 Each milestone ends in something that runs and has passing tests. Do not start the next one until the current "done when" is met.
 
-- [ ] **M0 Foundation.** Repo, Compose, backend and frontend skeletons, linting, CI. *Done when:* `docker compose up` starts everything, the UI shows a healthy API status, and CI passes.
+- [x] **M0 Foundation.** Repo, Compose, backend and frontend skeletons, linting, CI. *Done when:* `docker compose up` starts everything, the UI shows a healthy API status, and CI passes.
 - [ ] **M1 Score engine.** Five factors, config, persona fixtures. *Done when:* all four personas score plausibly and the domain tests pass.
 - [ ] **M2 Profile and dashboard.** Mock bureau, database, persona picker, score gauge, factor breakdown. *Done when:* choosing a persona shows an explained score.
 - [ ] **M3 Simulator.** Four scenarios, alone and combined. *Done when:* before and after scores update with a per-factor reason.
@@ -212,7 +214,9 @@ Each milestone ends in something that runs and has passing tests. Do not start t
 - [ ] **M8 Submission polish.** Responsive and accessibility pass, end-to-end test, README with screenshots and trade-offs, demo script. *Done when:* someone new can run it from the README alone.
 - [ ] **M9 PDF upload (optional).** Parses only synthetic sample reports in our own format. Processed in memory, never stored, rejected if it contains anything resembling a PAN or Aadhaar number.
 
-If time runs short, drop M9 first, then reduce M7 to the rule-based coach. Do not cut tests or M8.
+If time runs short, drop M9 first, then M6, then reduce M7 to the rule-based coach. Do not cut tests.
+
+Local tooling: Node 26 and Python 3.15 on the host, but Python code targets 3.12 and runs in the containers (`docker compose run --rm --no-deps backend ...`). TypeScript is pinned to 5.9 because typescript-eslint and openapi-typescript do not support 7 yet.
 
 ## Out of scope
 

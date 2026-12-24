@@ -1,5 +1,32 @@
+# Secrets
 .env
+.env.*
+!.env.example
+
+# Node
 node_modules/
-__pycache__/
-.venv/
 dist/
+coverage/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Test artefacts
+playwright-report/
+test-results/
