@@ -1,0 +1,65 @@
+[
+  {
+    "id": "rahul",
+    "name": "Rahul",
+    "age": 31,
+    "city": "Pune",
+    "tagline": "Good payer, but his cards are nearly maxed out",
+    "accounts": [
+      {"id": "rahul-hdfc-cc", "kind": "credit_card", "lender": "HDFC Bank", "opened_months_ago": 62, "limit_inr": 150000, "balance_inr": 128000},
+      {"id": "rahul-icici-cc", "kind": "credit_card", "lender": "ICICI Bank", "opened_months_ago": 38, "limit_inr": 100000, "balance_inr": 72000},
+      {"id": "rahul-car", "kind": "auto_loan", "lender": "Axis Bank", "opened_months_ago": 30, "limit_inr": 600000, "balance_inr": 310000}
+    ],
+    "late_payments": [],
+    "enquiries": [{"days_ago": 210, "product": "credit_card"}]
+  },
+  {
+    "id": "priya",
+    "name": "Priya",
+    "age": 23,
+    "city": "Bengaluru",
+    "tagline": "First job, one young credit card: a thin file",
+    "accounts": [
+      {"id": "priya-sbi-cc", "kind": "credit_card", "lender": "SBI Card", "opened_months_ago": 9, "limit_inr": 40000, "balance_inr": 14000}
+    ],
+    "late_payments": [],
+    "enquiries": [{"days_ago": 280, "product": "credit_card"}]
+  },
+  {
+    "id": "amit",
+    "name": "Amit",
+    "age": 36,
+    "city": "Lucknow",
+    "tagline": "Missed two payments this year",
+    "accounts": [
+      {"id": "amit-kotak-cc", "kind": "credit_card", "lender": "Kotak", "opened_months_ago": 50, "limit_inr": 120000, "balance_inr": 30000},
+      {"id": "amit-bajaj-pl", "kind": "personal_loan", "lender": "Bajaj Finserv", "opened_months_ago": 20, "limit_inr": 400000, "balance_inr": 260000}
+    ],
+    "late_payments": [
+      {"account_id": "amit-bajaj-pl", "months_ago": 3, "days_past_due": 35},
+      {"account_id": "amit-kotak-cc", "months_ago": 7, "days_past_due": 20}
+    ],
+    "enquiries": [{"days_ago": 600, "product": "personal_loan"}]
+  },
+  {
+    "id": "sneha",
+    "name": "Sneha",
+    "age": 28,
+    "city": "Mumbai",
+    "tagline": "Applied for credit six times in under a year",
+    "accounts": [
+      {"id": "sneha-axis-cc", "kind": "credit_card", "lender": "Axis Bank", "opened_months_ago": 80, "limit_inr": 100000, "balance_inr": 18000},
+      {"id": "sneha-amex-cc", "kind": "credit_card", "lender": "American Express", "opened_months_ago": 2, "limit_inr": 60000, "balance_inr": 12000},
+      {"id": "sneha-pl", "kind": "personal_loan", "lender": "IDFC First", "opened_months_ago": 3, "limit_inr": 300000, "balance_inr": 280000}
+    ],
+    "late_payments": [],
+    "enquiries": [
+      {"days_ago": 20, "product": "credit_card"},
+      {"days_ago": 45, "product": "personal_loan"},
+      {"days_ago": 70, "product": "credit_card"},
+      {"days_ago": 95, "product": "personal_loan"},
+      {"days_ago": 150, "product": "credit_card"},
+      {"days_ago": 300, "product": "personal_loan"}
+    ]
+  }
+]
