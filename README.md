@@ -1,5 +1,9 @@
 # CreditPath
 
+**Live demo: https://credit-path-dun.vercel.app/**
+
+> The first load can take up to a minute: the free backend sleeps when idle and needs time to wake up. After that it responds normally.
+
 A working prototype that helps Indian borrowers improve their credit score and shows what a better score saves them on loans.
 
 > **The score is an estimate.** CreditPath uses its own explainable model, not the CIBIL algorithm. All data belongs to four fictional personas. No real PAN, Aadhaar or credit report is used anywhere.
