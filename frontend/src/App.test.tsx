@@ -8,6 +8,7 @@ import type { HealthResponse } from './api/health'
 
 const healthy: HealthResponse = {
   status: 'ok',
+  mode: 'full',
   version: '0.1.0',
   dependencies: { database: { ok: true, detail: 'connected' } },
 }
@@ -113,6 +114,17 @@ test('action plan shows ranked actions with exact rupee amounts and a range', as
   expect(await screen.findByText('Pay ₹1,25,000 to bring each card under 30% usage')).toBeInTheDocument()
   expect(screen.getByText('+88 to +148 pts')).toBeInTheDocument()
   expect(screen.getByText(/696 → 832/)).toBeInTheDocument()
+})
+
+test('demo mode reads as healthy, not degraded', async () => {
+  ROUTES['/api/v1/health'] = { status: 'ok', mode: 'demo', version: '0.1.0', dependencies: {} }
+  try {
+    stubApi()
+    renderApp()
+    expect(await screen.findByText('API healthy (demo mode)')).toBeInTheDocument()
+  } finally {
+    ROUTES['/api/v1/health'] = healthy
+  }
 })
 
 test('shows an error state when the API is down', async () => {

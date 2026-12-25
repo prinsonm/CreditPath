@@ -294,6 +294,11 @@ export interface components {
              * @enum {string}
              */
             status: "ok" | "degraded";
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "full" | "demo";
             /** Version */
             version: string;
             /** Dependencies */

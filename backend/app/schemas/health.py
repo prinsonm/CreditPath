@@ -10,5 +10,6 @@ class DependencyStatus(BaseModel):
 
 class HealthResponse(BaseModel):
     status: Literal["ok", "degraded"]
+    mode: Literal["full", "demo"]
     version: str
     dependencies: dict[str, DependencyStatus]

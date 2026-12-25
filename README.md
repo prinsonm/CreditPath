@@ -47,6 +47,15 @@ cd frontend && npm install && npm test                 # 4 tests
 
 To print every persona's score and plan: `docker compose run --rm --no-deps backend python -m scripts.persona_report`.
 
+## Live demo deployment
+
+The hosted demo runs only the frontend (Vercel) and backend (Render). Personas come from JSON, so Postgres, RabbitMQ and the worker aren't deployed. `DEMO_MODE=true` makes `/health` report `"mode": "demo"`, and the sidebar shows "API healthy (demo mode)" instead of "degraded".
+
+- **Backend:** [`render.yaml`](render.yaml) runs `uvicorn` on Render's `$PORT`, with `/health` as the health check.
+- **Frontend:** [`frontend/vercel.json`](frontend/vercel.json) rewrites `/api/*` to the Render URL, so no CORS setup is needed. It also serves `index.html` for every route, so refreshing any page works.
+
+On Render's free plan the API sleeps after about 15 minutes idle, and the first request can then take up to a minute.
+
 ## What's built
 
 | Page | What it does |

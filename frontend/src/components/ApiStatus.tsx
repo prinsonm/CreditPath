@@ -21,6 +21,8 @@ export function ApiStatus() {
   } else if (data) {
     tone = data.status === 'ok' ? 'ok' : 'warn'
     label = data.status === 'ok' ? 'API healthy' : 'API degraded'
+    // Hosted demo runs without Postgres/RabbitMQ on purpose; say so instead of alarming.
+    if (data.mode === 'demo') label = 'API healthy (demo mode)'
   } else if (!isPending) {
     tone = 'down'
     label = 'API unreachable'
